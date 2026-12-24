@@ -1,0 +1,1964 @@
+/* ポコタタ たいこ教室（制作サンプル）
+   文字の大きさは rem、並びの切りかえは em。ブラウザの文字を大きくすると、並びもスマホの形に変わる。
+   画面の幅だけで決まる絵の位置は px と vw で書く。 */
+
+/* ==== 色と共通の値 ==== */
+:root {
+  --fuji: #BFA6F5;
+  --fuji-dark: #8C68DB;
+  --fuji-pale: #EFE9FD;
+  --nasu: #2F1233;
+  --kuri: #8F431D;
+  --aka: #DB2C1A;
+  --aka-dark: #B92113;
+  --shiro: #FFFFFF;
+  --font: "BIZ UDPGothic", "Hiragino Sans", "Noto Sans JP", Meiryo, sans-serif;
+  --side: 20px;
+  --hop: cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--fuji);
+  color: var(--nasu);
+  font: 400 1rem/1.85 var(--font);
+  text-wrap: pretty;
+  word-break: auto-phrase;
+  overflow-wrap: anywhere;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+fieldset {
+  min-width: 0;
+}
+ul,
+ol {
+  list-style: none;
+}
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.3em;
+  text-decoration-thickness: 2px;
+}
+[hidden] {
+  display: none !important;
+}
+:focus-visible {
+  outline: 4px solid var(--nasu);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 4px var(--shiro);
+}
+.on-dark :focus-visible {
+  outline-color: var(--shiro);
+  box-shadow: none;
+}
+
+/* 読み上げだけに伝える文字 */
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip {
+  position: absolute;
+  left: 8px;
+  top: -120px;
+  background: var(--shiro);
+  padding: 12px 20px;
+  border-radius: 24px;
+  z-index: 9;
+}
+.skip:focus {
+  top: 8px;
+}
+.wrap {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: var(--side);
+}
+/* まとめて折り返す言葉 */
+.nb {
+  display: inline-block;
+}
+
+/* 描いた見出し。.t は見出し、.g は1行ぶんの SVG */
+.t {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.16em 0;
+  font-size: min(2.125rem, 10.8vw);
+  line-height: 1;
+}
+.g {
+  display: block;
+  flex: none;
+  width: auto;
+  height: 1em;
+  overflow: visible;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-linejoin: round;
+}
+
+/* ==== 帯とヘッダー ==== */
+.note {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  min-height: 44px;
+  padding: 0 12px;
+  background: var(--nasu);
+  color: var(--shiro);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+.note a {
+  padding: 13px 4px;
+}
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 68px;
+  padding-inline: var(--side);
+  position: relative;
+  z-index: 3;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+}
+.logo .g {
+  height: 1.4375rem;
+}
+.logo .mark {
+  width: 34px;
+  height: 34px;
+  flex: none;
+}
+.head nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+.head nav a {
+  padding: 10px 0;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.head nav a:not(.go) {
+  display: none;
+}
+.head nav .go {
+  padding: 13px 18px;
+  border-radius: 24px;
+  background: var(--aka);
+  color: var(--shiro);
+  font-size: 0.875rem;
+}
+
+/* ==== ボタン ==== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60px;
+  padding: 12px 30px;
+  border-radius: 40px;
+  background: var(--aka);
+  color: var(--shiro);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  transition: transform 0.18s var(--hop), background 0.15s;
+}
+.btn:active {
+  transform: translateY(2px) scale(0.98);
+}
+.sub {
+  display: inline-block;
+  padding: 12px 4px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* ==== 1 最初の画面 ==== */
+.hero {
+  position: relative;
+  padding: 0 var(--side) 76px;
+  overflow-x: clip;
+}
+.hero .lead {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.drums {
+  --v: min(1vw, 4.4px);
+  display: block;
+  position: relative;
+  max-width: 440px;
+  height: 324px;
+  margin: 4px calc(var(--side) * -1) 0;
+}
+.dr {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: var(--d);
+  height: var(--d);
+  border-radius: 50%;
+  background: var(--shiro);
+  box-shadow: 0 calc(var(--d) * 0.075) 0 var(--kuri);
+}
+.dr .g {
+  height: 64%;
+}
+.dr:nth-child(1) {
+  --d: calc(var(--v) * 47);
+  left: calc(var(--v) * -4);
+  top: 8px;
+}
+.dr:nth-child(2) {
+  --d: calc(var(--v) * 51);
+  right: calc(var(--v) * -3);
+  top: -26px;
+}
+.dr:nth-child(3) {
+  --d: calc(var(--v) * 40);
+  left: calc(var(--v) * 7);
+  top: 174px;
+}
+.dr:nth-child(4) {
+  --d: calc(var(--v) * 47);
+  right: calc(var(--v) * 4);
+  top: 150px;
+}
+.hero .t {
+  margin-top: 26px;
+  font-size: min(9.1vw, 3.75rem);
+}
+.hero .txt {
+  margin-top: 12px;
+  max-width: 31em;
+  font-size: 0.9375rem;
+  line-height: 1.75;
+}
+.hero .act {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  margin-top: 14px;
+}
+.hero .bird {
+  position: absolute;
+  right: -12px;
+  bottom: 22px;
+  width: 140px;
+  overflow: visible;
+}
+
+/* ==== 2 リズムの部品 ==== */
+.play {
+  background: linear-gradient(var(--fuji) 50%, var(--kuri) 50%);
+  overflow: hidden;
+}
+.face {
+  position: relative;
+  left: 50%;
+  width: 116vw;
+  padding: 76px 8vw 92px;
+  border-radius: 50% / 64px;
+  background: var(--shiro);
+  transform: translateX(-50%);
+}
+.face > div {
+  max-width: 1160px;
+  margin: auto;
+  padding-inline: var(--side);
+}
+.play h2 {
+  justify-content: center;
+}
+.play .txt {
+  margin-top: 16px;
+  text-align: center;
+}
+.play .parent {
+  margin-top: 4px;
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+/* 4つの丸から「たたいてみる」までを、スマホの1画面に入れる。
+   --room は、画面の低いスマホで0に近づく余裕（0〜100px）。丸とすきまをその分だけ縮める */
+.play {
+  --room: 100px;
+}
+@supports (height: 1svh) {
+  .play {
+    --room: clamp(0px, (100svh - 662px) / 1.2, 100px);
+  }
+}
+.slots {
+  --ring-in: calc(3px + var(--room) * 0.02);
+  --ring-out: calc(9px + var(--room) * 0.04);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(8px + var(--room) * 0.06) 14px;
+  margin-top: 24px;
+}
+.slot {
+  display: block;
+  width: 100%;
+  color: inherit;
+  text-align: center;
+}
+.disc {
+  display: block;
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--c);
+}
+.disc svg {
+  position: absolute;
+  inset: 9%;
+  width: 82%;
+  height: 82%;
+}
+.slot .disc {
+  width: calc(5.25rem + var(--room) * 0.28);
+  margin: auto;
+  transition: transform 0.2s var(--hop);
+}
+.slot .no {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 4px 14px;
+  border-radius: 16px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.beats {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  height: calc(2.375rem + var(--room) * 0.04);
+  margin-top: calc(var(--room) * 0.08);
+}
+.beats i {
+  display: grid;
+  place-items: center;
+  width: 2.125rem;
+  height: 2.125rem;
+  border-radius: 50%;
+  background: var(--fuji-pale);
+}
+.beats i .g {
+  height: 1.3125rem;
+}
+.beats i.long {
+  width: 3.875rem;
+  border-radius: 1.0625rem;
+}
+.beats .rest {
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+/* 選んでいる丸。鳴っているあいだは印を消す */
+.play:not(.playing) .slot[aria-pressed=true] .disc {
+  box-shadow: 0 0 0 var(--ring-in) var(--shiro), 0 0 0 calc(var(--ring-out) - 2px) var(--nasu);
+}
+.play:not(.playing) .slot[aria-pressed=true] .no {
+  background: var(--nasu);
+  color: var(--shiro);
+}
+/* 鳴っている丸と文字。付け外しは js/main.js が、音を予約した時刻に合わせて行う */
+.slot.now .disc {
+  box-shadow: 0 0 0 var(--ring-in) var(--shiro), 0 0 0 var(--ring-out) var(--aka);
+}
+.slot.now.resting .disc {
+  box-shadow: 0 0 0 var(--ring-in) var(--shiro), 0 0 0 calc(var(--ring-out) - 2px) var(--nasu);
+}
+.slot .disc svg,
+.beats i {
+  transition: transform 0.04s ease-out;
+}
+.slot.up .disc svg {
+  transform: translateY(-3%);
+}
+.slot.up.first .disc svg {
+  transform: translateY(-7%) scale(1.06);
+}
+.beats i.on {
+  z-index: 2;
+  margin-inline: 5px;
+  background: var(--aka);
+  color: var(--shiro);
+  transform: translateY(-5px) scale(1.36);
+}
+/* 動物を入れたとき */
+.slot .disc.pop {
+  animation: pop 0.2s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+@keyframes pop {
+  from {
+    transform: scale(0.85);
+  }
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(6px + var(--room) * 0.12);
+  margin-top: calc(4px + var(--room) * 0.12);
+}
+.picks {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+}
+.pick {
+  word-break: keep-all;
+  overflow-wrap: normal;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2px 0 8px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+}
+.pick .disc {
+  flex: none;
+  width: min(100%, 104px);
+  margin: 0 auto 8px;
+  transition: transform 0.2s var(--hop);
+}
+.pick b,
+.pick .n {
+  display: block;
+}
+.play:not(.playing) .pick[aria-pressed=true] {
+  background: var(--fuji-pale);
+}
+.zou {
+  margin-top: 4px;
+  font-size: 0.875rem;
+}
+.hit {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 20px;
+}
+.big {
+  order: -1;
+  display: grid;
+  place-content: center;
+  width: calc(7.5rem + var(--room) * 0.28);
+  height: calc(7.5rem + var(--room) * 0.28);
+  border-radius: 50%;
+  background: var(--aka);
+  color: var(--shiro);
+  box-shadow: 0 13px 0 var(--kuri);
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+.big > span {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+.big .g {
+  height: 1.5625rem;
+}
+.big .sq {
+  width: 34px;
+  height: 34px;
+  border-radius: 7px;
+  background: var(--shiro);
+}
+.big .stop,
+.playing .big .go {
+  display: none;
+}
+.playing .big .stop {
+  display: grid;
+}
+.big:active,
+.playing .big {
+  transform: translateY(9px);
+  box-shadow: 0 4px 0 var(--kuri);
+}
+.big:focus-visible {
+  outline-offset: 16px;
+}
+.count {
+  display: flex;
+  align-items: flex-end;
+  gap: 7px;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.count .g {
+  height: 2.625rem;
+}
+.count > span {
+  padding-bottom: 5px;
+}
+.msg {
+  min-height: 82px;
+  max-width: 19em;
+  margin-top: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.7;
+}
+.sets {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  margin-top: 20px;
+}
+.seg {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 26px;
+  background: var(--fuji-pale);
+}
+.seg label {
+  display: block;
+  position: relative;
+}
+.seg input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.seg span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 6px 18px;
+  border-radius: 22px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.seg span::before {
+  content: "";
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+.seg input:checked + span {
+  background: var(--nasu);
+  color: var(--shiro);
+}
+.seg input:checked + span::before {
+  background: currentColor;
+}
+.seg input:focus-visible + span {
+  outline: 4px solid var(--nasu);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--shiro);
+}
+.tiny {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 20px;
+}
+.link {
+  min-height: 44px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+.after {
+  margin-top: 36px;
+  text-align: center;
+}
+.after .btn {
+  margin-top: 18px;
+}
+.js-only {
+}
+.no-js {
+  margin-top: 24px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ==== 3 45分の中身 ==== */
+.lesson {
+  margin-top: -1px;
+  padding: 56px 0 48px;
+  background: var(--kuri);
+  color: var(--shiro);
+}
+/* --m は分の数、--min は1分の長さ。長さの比はいつも 5:10:15:10:5 */
+.strip {
+  --min: 1.6rem;
+  margin-top: 32px;
+}
+.strip li {
+  display: grid;
+  grid-template-columns: 104px 1fr;
+  height: calc(var(--m) * var(--min));
+  position: relative;
+}
+.paper {
+  position: relative;
+  z-index: calc(9 - var(--i));
+  border-radius: 0 0 52px 52px / 0 0 26px 26px;
+  background: var(--c);
+  overflow: hidden;
+}
+.strip li:not(:first-child) .paper {
+  margin-top: -26px;
+}
+.strip li:first-child .paper {
+  border-radius: 52px / 26px;
+}
+.paper svg {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 6px);
+  width: 92px;
+  height: 92px;
+  transform: translate(-50%, -50%);
+}
+.strip li:first-child .paper svg {
+  top: 50%;
+}
+.say {
+  align-self: center;
+  padding-left: 18px;
+}
+.say h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.say small {
+  display: block;
+  font-size: 0.875rem;
+}
+.say p {
+  margin-top: 3px;
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+.rest-note {
+  max-width: 34em;
+  margin-top: 36px;
+}
+
+/* ==== 4 クラスとお金 ==== */
+.class {
+  position: relative;
+  margin-top: -1px;
+  padding-bottom: 110px;
+  background: linear-gradient(var(--kuri) 8px, var(--shiro) 8px);
+  overflow: hidden;
+}
+.class::before {
+  content: "";
+  position: absolute;
+  left: -8vw;
+  right: -8vw;
+  top: -64px;
+  height: 110px;
+  border-radius: 0 0 50% 50% / 0 0 64px 64px;
+  background: var(--kuri);
+}
+.class .wrap {
+  position: relative;
+  padding-top: 112px;
+}
+.rounds {
+  position: relative;
+  height: 40rem;
+  margin-top: 30px;
+}
+.rd {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-radius: 50%;
+}
+.rd h3 .g {
+  height: 1.75rem;
+}
+.rd p {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+.rd .tm {
+  margin: 8px 0 4px;
+  font-size: min(1.75rem, 11vw);
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.r1 {
+  left: -42px;
+  top: 0;
+  width: 19.875rem;
+  height: 19.875rem;
+  padding-left: 58px;
+  background: var(--fuji);
+}
+.r2 {
+  right: -52px;
+  top: 16.375rem;
+  width: 23.25rem;
+  height: 23.25rem;
+  padding: 56px 0 0 56px;
+  background: var(--nasu);
+  color: var(--shiro);
+}
+.rd > svg {
+  position: absolute;
+  overflow: visible;
+}
+.r1 > svg {
+  right: -52px;
+  top: 12px;
+  width: 118px;
+}
+.r2 > svg {
+  left: 44px;
+  top: -34px;
+  width: 176px;
+}
+.money {
+  margin-top: 44px;
+}
+.times {
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+.cap {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 18px;
+  background: var(--fuji-pale);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+table {
+  width: 100%;
+  margin-top: 14px;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+th {
+  font-weight: 700;
+  text-align: left;
+}
+thead th {
+  padding: 6px 10px 6px 0;
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+tbody th,
+td {
+  padding: 16px 10px 16px 0;
+  border-top: 2px solid var(--fuji-pale);
+  vertical-align: baseline;
+}
+.y {
+  font-size: 1.3125rem;
+  font-weight: 700;
+  font-feature-settings: "tnum";
+  white-space: nowrap;
+}
+.money table ~ p {
+  margin-top: 14px;
+}
+
+/* ==== 5 おうちの人の心配 ==== */
+.worry {
+  display: flow-root;
+  position: relative;
+  padding-top: 24px;
+  background: var(--fuji-pale);
+  overflow-x: clip;
+}
+.worry::before,
+.worry::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 65px;
+  background: var(--fuji-pale);
+}
+.worry::before {
+  top: -64px;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+.worry::after {
+  bottom: -64px;
+  z-index: 1;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+.worry .wrap {
+  position: relative;
+  z-index: 2;
+}
+.qa {
+  display: grid;
+  gap: 28px;
+  margin-top: 32px;
+}
+.qa h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.55;
+}
+.qa p {
+  margin-top: 6px;
+}
+.ele {
+  display: block;
+  width: 300px;
+  margin: 28px -44px -36px auto;
+  overflow: visible;
+}
+
+/* ==== 6 体験の申し込み ==== */
+.trial {
+  position: relative;
+  padding: 116px 0 112px;
+  background: var(--fuji);
+}
+.trial .cat {
+  display: none;
+}
+.trial .txt {
+  margin-top: 16px;
+}
+.warn {
+  margin-top: 18px;
+  padding: 18px 22px;
+  border-radius: 28px;
+  background: var(--shiro);
+  font-size: 0.9375rem;
+  line-height: 1.75;
+}
+.form {
+  display: grid;
+  gap: 32px;
+  margin-top: 36px;
+}
+.form legend,
+.lab {
+  display: block;
+  padding: 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.req {
+  margin-left: 0.5em;
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+.ages {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  max-width: 23.75rem;
+  margin-top: 12px;
+}
+.weeks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+.o {
+  display: block;
+  position: relative;
+  aspect-ratio: 1;
+}
+.weeks .o {
+  width: 6rem;
+}
+.o input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.o span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--shiro);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  transition: transform 0.2s var(--hop);
+}
+.o small {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.25;
+}
+.o input:checked + span {
+  background: var(--nasu);
+  color: var(--shiro);
+}
+.o input:checked + span::after {
+  content: "";
+  width: 16px;
+  height: 8px;
+  margin-top: 6px;
+  border-left: 4px solid;
+  border-bottom: 4px solid;
+  border-radius: 2px;
+  transform: rotate(-45deg);
+}
+.o input:focus-visible + span {
+  outline: 4px solid var(--nasu);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 4px var(--shiro);
+}
+.ans {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 8px 20px;
+  border-radius: 28px;
+  background: var(--shiro);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+.ans:empty {
+  display: none;
+}
+.ex {
+  margin-top: 4px;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.in {
+  display: block;
+  width: 100%;
+  min-height: 56px;
+  margin-top: 10px;
+  padding: 13px 18px;
+  border: 2px solid var(--nasu);
+  border-radius: 20px;
+  background: var(--shiro);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+textarea.in {
+  min-height: 116px;
+  resize: vertical;
+}
+.err {
+  display: flex;
+  gap: 9px;
+  margin-top: 10px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+.err svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+}
+.bad .in {
+  padding: 11px 16px;
+  border-width: 4px;
+}
+.bad .o span {
+  box-shadow: inset 0 0 0 4px var(--nasu);
+}
+.send {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+}
+.done {
+  margin-top: 32px;
+  padding: 36px 24px 32px;
+  border-radius: 44px;
+  background: var(--shiro);
+}
+.done h3 {
+  font-size: min(1.4375rem, 10.4vw);
+  line-height: 1.5;
+}
+.done dl {
+  margin-top: 20px;
+}
+.done dt {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.done dd {
+  margin-bottom: 12px;
+  font-weight: 700;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+.done h4 {
+  margin: 26px 0 4px;
+  font-size: 1.0625rem;
+}
+.done .btn {
+  margin-top: 26px;
+}
+
+/* ==== 7 工夫した点とフッター ==== */
+.made {
+  position: relative;
+  padding: 40px 0 64px;
+  background: var(--nasu);
+  color: var(--shiro);
+}
+.made::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -64px;
+  height: 65px;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  background: var(--nasu);
+}
+.pts {
+  display: grid;
+  gap: 26px;
+  margin-top: 32px;
+}
+.pts h3 {
+  color: var(--fuji);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+.foot {
+  position: relative;
+  margin-top: -1px;
+  padding-bottom: 48px;
+  background: var(--nasu);
+  color: var(--shiro);
+  font-size: 0.875rem;
+}
+.foot .logo {
+  font-size: 1rem;
+}
+.foot nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
+  margin: 14px 0 10px;
+}
+.foot nav a {
+  padding: 11px 0;
+  line-height: 1.6;
+}
+
+/* ==== マウスで重ねたとき（指でさわる画面では残ってしまうので付けない） ==== */
+@media (hover: hover) {
+  .head nav a:hover {
+    text-decoration: underline;
+  }
+  .btn:hover {
+    background: var(--aka-dark);
+    transform: translateY(-3px);
+  }
+  .btn:active {
+    transform: translateY(2px) scale(0.98);
+  }
+  .big:hover {
+    background: var(--aka-dark);
+  }
+  .slot:enabled:hover .disc,
+  .o:hover span {
+    transform: scale(1.03);
+  }
+  .pick:hover .disc {
+    transform: translateY(-6px);
+  }
+}
+
+/* ==== 小さいスマホ ==== */
+@media (max-width: 359px) {
+  :root {
+    --side: 16px;
+  }
+  .hero .drums {
+    height: 282px;
+    margin-top: 26px;
+  }
+  .dr:nth-child(3) {
+    top: 146px;
+  }
+  .dr:nth-child(4) {
+    top: 124px;
+  }
+  .hero .bird {
+    width: 112px;
+  }
+  .beats {
+    gap: 3px;
+  }
+  .r1 > svg {
+    right: -24px;
+  }
+  .r2 {
+    right: -70px;
+  }
+}
+@media (max-width: 22.4375em) {
+  .t {
+    font-size: min(1.8125rem, 10.8vw);
+  }
+  .btn {
+    padding-inline: 22px;
+    font-size: 1rem;
+  }
+  .logo {
+    gap: 6px;
+    font-size: 0;
+  }
+  .logo .g {
+    height: 1.3125rem;
+  }
+  .beats i {
+    width: 1.8125rem;
+    height: 1.8125rem;
+  }
+  .pick {
+    font-size: 0.71875rem;
+  }
+  .seg span {
+    padding-inline: 12px;
+    font-size: 0.875rem;
+  }
+  .weeks .o {
+    width: 5.5rem;
+  }
+  table {
+    font-size: 0.875rem;
+  }
+  .y {
+    font-size: 1.125rem;
+  }
+}
+
+/* ==== スマホの幅で、文字だけを大きくしたとき（文字200%など） ==== */
+@media (max-width: 19.5em) {
+  .note {
+    flex-wrap: wrap;
+    gap: 0 20px;
+    padding-block: 6px;
+  }
+  .head nav .go {
+    padding: 10px 14px;
+  }
+  .hero .bird {
+    position: static;
+    display: block;
+    margin: 20px auto 0;
+  }
+  .hero {
+    padding-bottom: 40px;
+  }
+  .logo .g {
+    height: 6.2vw;
+  }
+  .slot .disc {
+    width: 4rem;
+  }
+  .beats i {
+    width: min(1.15rem, 8.8vw);
+    height: min(1.15rem, 8.8vw);
+  }
+  .beats i .g {
+    height: 0.72rem;
+  }
+  .beats i.long {
+    width: 2.4rem;
+  }
+  .big {
+    width: 6.8rem;
+    height: 6.8rem;
+  }
+  .big .g {
+    height: 1.4rem;
+  }
+  .picks {
+    grid-template-columns: repeat(auto-fill, minmax(4.2rem, 1fr));
+  }
+  .hit {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+  .count {
+    justify-content: center;
+  }
+  .msg {
+    min-height: 5.2em;
+  }
+  .seg {
+    flex-direction: column;
+  }
+  .strip {
+    --min: 2.7rem;
+  }
+  .strip li {
+    grid-template-columns: 56px 1fr;
+  }
+  .paper svg {
+    width: 52px;
+    height: 52px;
+  }
+  .say {
+    padding-left: 14px;
+  }
+  .rounds {
+    display: grid;
+    gap: 56px;
+    height: auto;
+  }
+  .rd {
+    position: relative;
+    inset: auto;
+    width: auto;
+    height: auto;
+    padding: 40px 24px;
+    border-radius: 56px;
+  }
+  .r1 > svg {
+    right: -8px;
+    top: -52px;
+    width: 96px;
+  }
+  .r2 > svg {
+    left: auto;
+    right: 8px;
+    top: -62px;
+    width: 120px;
+  }
+  .o {
+    aspect-ratio: auto;
+  }
+  .ages {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .weeks .o {
+    width: auto;
+  }
+  .o span {
+    min-height: 4rem;
+    padding: 10px 14px;
+    border-radius: 36px;
+  }
+  .ele {
+    width: 220px;
+  }
+  /* 表は、入っているものを次の行に下ろす。金額と言葉を途中で折らないため */
+  thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  table,
+  tbody {
+    display: block;
+  }
+  tbody tr {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 16px;
+    padding: 14px 0;
+    border-top: 2px solid var(--fuji-pale);
+  }
+  tbody th,
+  td {
+    padding: 0;
+    border: 0;
+  }
+  tbody th {
+    flex: 1 1 auto;
+  }
+  tbody td:last-child {
+    flex-basis: 100%;
+  }
+}
+
+/* ==== 大きめのスマホからタブレットの手前 ==== */
+@media (min-width: 440px) and (max-width: 47.4375em) {
+  .drums {
+    height: 365px;
+    margin-right: 0;
+  }
+  .dr:nth-child(3) {
+    top: 194px;
+  }
+  .dr:nth-child(4) {
+    top: 172px;
+  }
+  .hero .t {
+    margin-top: 44px;
+    font-size: min(9.1vw, 2.75rem);
+  }
+}
+@media (min-width: 560px) and (max-width: 47.4375em) {
+  .hero .bird {
+    right: 16px;
+    width: 210px;
+  }
+}
+
+/* ==== タブレットから上 ==== */
+@media (min-width: 47.5em) {
+  :root {
+    --side: 40px;
+  }
+  .t {
+    font-size: 3.25rem;
+  }
+  /* --u は大きさの元（背の低い画面では縮む）、--x は横の位置の元（縮まない） */
+  .hero {
+    --x: min(1vw, 15.5px);
+    --u: min(var(--x), max(10px, (100vh - 280px) / 42));
+    max-width: 1550px;
+    height: calc(53 * var(--u) + 5.625rem);
+    margin: auto;
+    padding-bottom: 0;
+    overflow: visible;
+  }
+  .hero .in-pc {
+    position: relative;
+    height: 100%;
+  }
+  .hero .lead {
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-size: max(1rem, calc(1.35 * var(--u)));
+  }
+  .drums {
+    position: absolute;
+    inset: 0 calc(var(--side) * -1) auto;
+    max-width: none;
+    height: auto;
+    margin: 0;
+  }
+  .dr:nth-child(1) {
+    --d: calc(23 * var(--u));
+    left: calc(-2.2 * var(--x));
+    top: calc(5.2 * var(--u));
+  }
+  .dr:nth-child(2) {
+    --d: calc(26 * var(--u));
+    left: calc(21.5 * var(--x));
+    right: auto;
+    top: calc(-1.2 * var(--u));
+  }
+  .dr:nth-child(3) {
+    --d: calc(22 * var(--u));
+    left: calc(47 * var(--x));
+    top: calc(6.4 * var(--u));
+  }
+  .dr:nth-child(4) {
+    --d: calc(29 * var(--u));
+    left: calc(68 * var(--x));
+    right: auto;
+    top: calc(-.6 * var(--u));
+  }
+  .hero .t {
+    position: absolute;
+    left: 0;
+    top: calc(33.6 * var(--u));
+    margin: 0;
+    font-size: calc(6.3 * var(--u));
+  }
+  .hero .txt {
+    position: absolute;
+    left: 0;
+    top: calc(42 * var(--u));
+    width: 33em;
+    max-width: 52vw;
+    margin: 0;
+    font-size: 1.0625rem;
+    line-height: 1.85;
+  }
+  .hero .act {
+    position: absolute;
+    left: 0;
+    top: calc(42 * var(--u) + 5.25rem);
+    flex-direction: row;
+    align-items: center;
+    gap: 26px;
+    margin: 0;
+  }
+  .hero .bird {
+    right: calc(2 * var(--u));
+    top: calc(31.8 * var(--u));
+    bottom: auto;
+    width: calc(25 * var(--u));
+  }
+  .face {
+    padding-block: 130px 150px;
+    border-radius: 50% / 140px;
+  }
+  .play .txt {
+    font-size: 1.125rem;
+  }
+  .play {
+    --room: 100px;
+  }
+  .slots {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px;
+    margin-top: 44px;
+  }
+  .slots li:nth-child(1),
+  .slots li:nth-child(4) {
+    padding-top: 26px;
+  }
+  .slot .disc {
+    width: min(100%, 250px);
+  }
+  .slot .no {
+    margin-top: 20px;
+    font-size: 1rem;
+  }
+  .slot.now .disc {
+    box-shadow: 0 0 0 6px var(--shiro), 0 0 0 17px var(--aka);
+  }
+  .beats {
+    height: 3.5rem;
+  }
+  .panel {
+    gap: 26px;
+    margin-top: 28px;
+  }
+  .pick {
+    padding: 8px 4px 12px;
+    font-size: 0.875rem;
+  }
+  .hit {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 14px;
+    text-align: center;
+  }
+  .side {
+    display: contents;
+  }
+  .big {
+    order: 1;
+    width: 11.75rem;
+    height: 11.75rem;
+  }
+  .big .g {
+    height: 1.9375rem;
+  }
+  .msg {
+    order: 2;
+    min-height: 60px;
+    margin-top: 10px;
+  }
+  .lesson {
+    padding: 72px 0 40px;
+  }
+  .strip li {
+    grid-template-columns: 150px 1fr;
+  }
+  .say {
+    padding-left: 32px;
+  }
+  .say p {
+    font-size: 1rem;
+  }
+  .class {
+    padding-bottom: 200px;
+  }
+  .class::before {
+    top: -40px;
+    height: 160px;
+    border-radius: 0 0 50% 50% / 0 0 120px 120px;
+  }
+  .class .wrap {
+    padding-top: 190px;
+  }
+  .rounds {
+    height: 29.375rem;
+  }
+  .r1 {
+    left: -60px;
+    width: 23.75rem;
+    height: 23.75rem;
+    padding-left: 92px;
+  }
+  .r2 {
+    right: -20px;
+    top: 20px;
+    width: 28.125rem;
+    height: 28.125rem;
+    padding-left: 84px;
+  }
+  .r1 > svg {
+    right: -34px;
+    top: -8px;
+    width: 150px;
+  }
+  .r2 > svg {
+    left: 90px;
+    top: -34px;
+    width: 220px;
+  }
+  .rd h3 .g {
+    height: 2.5rem;
+  }
+  .rd p {
+    font-size: 1rem;
+  }
+  .rd .tm {
+    font-size: 2.125rem;
+  }
+  tbody th,
+  td {
+    font-size: 1.0625rem;
+  }
+  .y {
+    font-size: 1.75rem;
+  }
+  .worry {
+    padding-top: 20px;
+  }
+  .worry::before,
+  .worry::after {
+    height: 121px;
+  }
+  .worry::before {
+    top: -120px;
+  }
+  .worry::after {
+    bottom: -120px;
+  }
+  .qa {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 56px;
+  }
+  .trial {
+    padding: 210px 0 220px;
+  }
+  .ages {
+    grid-template-columns: repeat(3, 7.5rem);
+    max-width: none;
+  }
+  .done {
+    padding: 48px;
+  }
+  .done dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 10px 28px;
+  }
+  .done dd {
+    margin: 0;
+  }
+  .made::before {
+    top: -120px;
+    height: 121px;
+  }
+  .pts {
+    grid-template-columns: 1fr 1fr;
+    gap: 36px 56px;
+  }
+}
+/* 横に並べるには少しせまい幅。ヘッダーと重ならないよう、最初の画面を下げる */
+@media (min-width: 47.5em) and (max-width: 68.6875em) {
+  .hero {
+    height: calc(54 * var(--u) + 11rem);
+  }
+  .drums,
+  .hero .t,
+  .hero .txt,
+  .hero .act,
+  .hero .bird {
+    transform: translateY(30px);
+  }
+  .hero .txt {
+    font-size: 1rem;
+  }
+  .r1 {
+    padding-left: 76px;
+  }
+  .r2 {
+    right: -36px;
+  }
+}
+
+/* ==== PC ==== */
+@media (min-width: 68.75em) {
+  :root {
+    --side: 48px;
+  }
+  .head {
+    min-height: 84px;
+  }
+  .head nav a:not(.go) {
+    display: block;
+  }
+  .head nav .go {
+    padding: 13px 24px;
+    font-size: 0.9375rem;
+  }
+  .logo {
+    font-size: 1.125rem;
+  }
+  .logo .g {
+    height: 1.75rem;
+  }
+  .logo .mark {
+    width: 42px;
+    height: 42px;
+  }
+  .beats i {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+  .beats i .g {
+    height: 1.5625rem;
+  }
+  .beats i.long {
+    width: 4.75rem;
+    border-radius: 1.25rem;
+  }
+  .panel {
+    grid-template-columns: 1fr 330px;
+    align-items: start;
+    column-gap: 56px;
+    margin-top: 40px;
+  }
+  .picks {
+    gap: 10px;
+  }
+  .pick {
+    font-size: 0.9375rem;
+  }
+  .hit {
+    grid-row: 1 / 3;
+    grid-column: 2;
+  }
+  .big {
+    width: 14.75rem;
+    height: 14.75rem;
+  }
+  .big .g {
+    height: 2.4375rem;
+  }
+  .sets {
+    grid-template-columns: auto auto;
+    justify-content: start;
+    justify-items: start;
+    gap: 14px 20px;
+  }
+  .tiny {
+    grid-column: 1 / 3;
+    justify-content: flex-start;
+    gap: 0 28px;
+  }
+  .after {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    margin-top: 52px;
+    text-align: left;
+  }
+  .after .btn {
+    flex: none;
+    margin: 0;
+  }
+  .strip {
+    display: flex;
+    margin-top: 52px;
+  }
+  .strip li {
+    display: block;
+    flex: none;
+    width: calc(var(--m) / 45 * 100%);
+    height: auto;
+  }
+  .strip .paper,
+  .strip li:first-child .paper {
+    height: 236px;
+    margin: 0;
+    border-radius: 0 40px 40px 0 / 0 118px 118px 0;
+  }
+  .strip li:first-child .paper {
+    border-radius: 40px / 118px;
+  }
+  .strip li:not(:first-child) .paper {
+    margin: 0 0 0 -40px;
+  }
+  .paper svg {
+    left: calc(50% + 14px);
+    top: 50%;
+    width: 186px;
+    height: 186px;
+  }
+  .strip li:first-child .paper svg,
+  .strip li:last-child .paper svg {
+    width: 104px;
+    height: 104px;
+  }
+  .strip li:first-child .paper svg {
+    left: 50%;
+  }
+  .say {
+    padding: 22px 14px 0 0;
+  }
+  .strip li:nth-child(3) .say {
+    padding-right: 70px;
+  }
+  .say h3 {
+    font-size: 1.5rem;
+  }
+  .say p {
+    margin-top: 8px;
+    font-size: 0.9375rem;
+    line-height: 1.75;
+  }
+  .rest-note {
+    max-width: none;
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: 540px 1fr;
+    gap: 72px;
+    margin-top: 36px;
+  }
+  .rounds {
+    height: 700px;
+    margin: 0 0 0 -72px;
+  }
+  .r1 {
+    left: -20px;
+    padding-left: 104px;
+  }
+  .r2 {
+    left: 112px;
+    right: 0;
+    top: 270px;
+    width: 460px;
+    height: 460px;
+  }
+  .r2 > svg {
+    left: auto;
+    right: -30px;
+    top: 12px;
+    width: 230px;
+  }
+  .money {
+    margin-top: 14px;
+  }
+  .worry {
+    padding: 20px 0 60px;
+  }
+  .worry .wrap {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    column-gap: 88px;
+  }
+  .worry h2 {
+    grid-column: 1 / 3;
+  }
+  .ele {
+    grid-row: 2;
+    align-self: start;
+    width: 520px;
+    margin: 44px 0 0 -312px;
+    transform: scaleX(-1);
+  }
+  .qa {
+    align-content: start;
+    margin-top: 52px;
+  }
+  .trial .wrap {
+    display: grid;
+    grid-template-columns: 410px 1fr;
+    gap: 110px;
+  }
+  .trial .cat {
+    display: block;
+    width: 380px;
+    margin-top: 88px;
+  }
+  .form {
+    margin-top: 8px;
+  }
+  .ages {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+  }
+  .done {
+    align-self: start;
+    margin-top: 0;
+  }
+}
+@media (min-width: 68.75em) and (max-width: 82.4375em) {
+  .ele {
+    margin-left: -232px;
+  }
+  .ages {
+    grid-template-columns: repeat(3, 7rem);
+  }
+}
+
+/* ==== 動きを減らす設定。赤い輪と、赤い丸に白い字の切りかえだけを残す ==== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+  .slot .disc,
+  .slot .disc svg,
+  .slot.up.first .disc svg,
+  .slot.up .disc svg,
+  .beats i.on,
+  .pick .disc,
+  .btn,
+  .btn:hover,
+  .btn:active,
+  .big:active,
+  .playing .big,
+  .o:hover span {
+    transform: none !important;
+  }
+}
+
+/* ==== 色を強制する設定。影の輪が消えるので、線でも示す ==== */
+@media (forced-colors: active) {
+  .disc,
+  .beats i,
+  .big,
+  .btn,
+  .go,
+  .seg,
+  .seg span,
+  .o span,
+  .paper,
+  .dr,
+  .err svg {
+    forced-color-adjust: none;
+  }
+  .play:not(.playing) .slot[aria-pressed=true] .disc {
+    outline: 5px solid Highlight;
+    outline-offset: 4px;
+  }
+  .slot.now .disc,
+  .slot.now.resting .disc {
+    outline: 8px double Highlight;
+    outline-offset: 4px;
+  }
+  .play:not(.playing) .pick[aria-pressed=true] {
+    outline: 3px solid Highlight;
+  }
+  .done,
+  .warn,
+  .ans,
+  .rd,
+  .skip {
+    border: 2px solid;
+  }
+}
