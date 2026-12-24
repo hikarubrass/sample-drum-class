@@ -1043,6 +1043,9 @@ td {
   font-size: 1rem;
   line-height: 1.6;
 }
+.in {
+  scroll-margin-block: 32px;
+}
 textarea.in {
   min-height: 116px;
   resize: vertical;
@@ -1395,7 +1398,7 @@ textarea.in {
 @media (min-width: 560px) and (max-width: 47.4375em) {
   .hero .bird {
     right: 16px;
-    width: 210px;
+    width: min(210px, max(112px, 100vw - 21.875rem));
   }
 }
 
@@ -1911,7 +1914,7 @@ textarea.in {
   .face > div {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: 24px;
+    column-gap: 16px;
   }
   .face > div > *,
   .choose,
@@ -1929,7 +1932,7 @@ textarea.in {
     padding-top: 12px;
   }
   .slot .disc {
-    width: min(100%, 5.75rem);
+    width: min(100% - 10px, 5.75rem);
   }
   .slot .no {
     margin-top: 14px;
@@ -1938,13 +1941,33 @@ textarea.in {
   .slot.now .disc {
     box-shadow: 0 0 0 var(--ring-in) var(--shiro), 0 0 0 var(--ring-out) var(--aka);
   }
+  /* 音の文字の丸は、4文字が丸いまま並ぶ大きさ */
+  .beats {
+    --dot: min(2.125rem, (100vw - 2 * var(--side) - 14rem) / 16);
+    gap: 3px;
+  }
+  .beats i {
+    flex: none;
+    width: var(--dot);
+    height: var(--dot);
+  }
+  .beats i .g {
+    height: calc(var(--dot) * 0.62);
+  }
+  .beats i.long {
+    width: calc(var(--dot) * 1.8);
+    border-radius: var(--dot);
+  }
+  .beats i.on {
+    margin-inline: calc(1px + var(--dot) * 0.14);
+  }
   .panel {
     display: contents;
   }
   .hit {
     grid-row: 4;
     grid-column: 2;
-    grid-template-columns: 9.5rem;
+    grid-template-columns: 8rem;
     justify-items: center;
     align-content: start;
     gap: 12px;
