@@ -108,7 +108,7 @@ a {
   top: 8px;
 }
 .wrap {
-  max-width: 1200px;
+  max-width: 75rem;
   margin-inline: auto;
   padding-inline: var(--side);
 }
@@ -187,7 +187,7 @@ a {
   font-weight: 700;
 }
 .head nav a {
-  padding: 10px 0;
+  padding: 12px 0;
   line-height: 1.4;
   text-decoration: none;
 }
@@ -240,13 +240,23 @@ a {
   font-weight: 700;
   line-height: 1.5;
 }
-.drums {
+/* --v は丸の大きさの元。低いスマホでは、赤いボタンが入るように縮む。
+   --drop は、文字を大きくしたときに小さな見出しが丸に隠れないよう、丸を下げる分（100%では0） */
+.hero {
   --v: min(1vw, 4.4px);
+  --drop: clamp(0px, (1rem - 16px) * 8, 32px);
+}
+@supports (height: 1svh) {
+  .hero {
+    --v: min(1vw, 4.4px, max(2.6px, (100svh - 384px) / 83));
+  }
+}
+.drums {
   display: block;
   position: relative;
   max-width: 440px;
-  height: 324px;
-  margin: 4px calc(var(--side) * -1) 0;
+  height: calc(var(--v) * 83);
+  margin: calc(4px + var(--drop)) calc(var(--side) * -1) 0;
 }
 .dr {
   position: absolute;
@@ -264,22 +274,22 @@ a {
 .dr:nth-child(1) {
   --d: calc(var(--v) * 47);
   left: calc(var(--v) * -4);
-  top: 8px;
+  top: calc(var(--v) * 2);
 }
 .dr:nth-child(2) {
   --d: calc(var(--v) * 51);
   right: calc(var(--v) * -3);
-  top: -26px;
+  top: calc(var(--v) * -6.7);
 }
 .dr:nth-child(3) {
   --d: calc(var(--v) * 40);
   left: calc(var(--v) * 7);
-  top: 174px;
+  top: calc(var(--v) * 44.6);
 }
 .dr:nth-child(4) {
   --d: calc(var(--v) * 47);
   right: calc(var(--v) * 4);
-  top: 150px;
+  top: calc(var(--v) * 38.5);
 }
 .hero .t {
   margin-top: 26px;
@@ -321,7 +331,7 @@ a {
   transform: translateX(-50%);
 }
 .face > div {
-  max-width: 1160px;
+  max-width: 72.5rem;
   margin: auto;
   padding-inline: var(--side);
 }
@@ -725,6 +735,7 @@ a {
   padding-bottom: 110px;
   background: linear-gradient(var(--kuri) 8px, var(--shiro) 8px);
   overflow: hidden;
+  overflow: clip;
 }
 .class::before {
   content: "";
@@ -771,7 +782,7 @@ a {
   top: 0;
   width: 19.875rem;
   height: 19.875rem;
-  padding-left: 58px;
+  padding-left: 3.625rem;
   background: var(--fuji);
 }
 .r2 {
@@ -779,7 +790,7 @@ a {
   top: 16.375rem;
   width: 23.25rem;
   height: 23.25rem;
-  padding: 56px 0 0 56px;
+  padding: 3.5rem 0 0 3.5rem;
   background: var(--nasu);
   color: var(--shiro);
 }
@@ -788,14 +799,14 @@ a {
   overflow: visible;
 }
 .r1 > svg {
-  right: -52px;
-  top: 12px;
-  width: 118px;
+  right: calc(-3.25rem + (1rem - 16px) * 4);
+  top: 0.75rem;
+  width: 7.375rem;
 }
 .r2 > svg {
-  left: 44px;
-  top: -34px;
-  width: 176px;
+  left: 2.75rem;
+  top: -2.125rem;
+  width: 11rem;
 }
 .money {
   margin-top: 44px;
@@ -1171,15 +1182,8 @@ textarea.in {
   :root {
     --side: 16px;
   }
-  .hero .drums {
-    height: 282px;
-    margin-top: 26px;
-  }
-  .dr:nth-child(3) {
-    top: 146px;
-  }
-  .dr:nth-child(4) {
-    top: 124px;
+  .drums {
+    margin-top: calc(16px + var(--drop));
   }
   .hero .bird {
     width: 112px;
@@ -1315,10 +1319,13 @@ textarea.in {
     padding: 40px 24px;
     border-radius: 56px;
   }
+  .r1 {
+    padding-top: 92px;
+  }
   .r1 > svg {
-    right: -8px;
-    top: -52px;
-    width: 96px;
+    right: 16px;
+    top: 6px;
+    width: 92px;
   }
   .r2 > svg {
     left: auto;
@@ -1378,14 +1385,7 @@ textarea.in {
 /* ==== 大きめのスマホからタブレットの手前 ==== */
 @media (min-width: 440px) and (max-width: 47.4375em) {
   .drums {
-    height: 365px;
     margin-right: 0;
-  }
-  .dr:nth-child(3) {
-    top: 194px;
-  }
-  .dr:nth-child(4) {
-    top: 172px;
   }
   .hero .t {
     margin-top: 44px;
@@ -1411,8 +1411,10 @@ textarea.in {
   .hero {
     --x: min(1vw, 15.5px);
     --u: min(var(--x), max(10px, (100vh - 280px) / 42));
+    --drop: clamp(0px, (1rem - 16px) * 13, 4rem);
+    --down: var(--drop);
     max-width: 1550px;
-    height: calc(53 * var(--u) + 5.625rem);
+    height: calc(53 * var(--u) + 5.625rem + var(--drop));
     margin: auto;
     padding-bottom: 0;
     overflow: visible;
@@ -1426,6 +1428,13 @@ textarea.in {
     left: 0;
     top: 0;
     font-size: max(1rem, calc(1.35 * var(--u)));
+  }
+  .drums,
+  .hero .t,
+  .hero .txt,
+  .hero .act,
+  .hero .bird {
+    transform: translateY(var(--down));
   }
   .drums {
     position: absolute;
@@ -1580,24 +1589,24 @@ textarea.in {
     left: -60px;
     width: 23.75rem;
     height: 23.75rem;
-    padding-left: 92px;
+    padding-left: 5.75rem;
   }
   .r2 {
     right: -20px;
     top: 20px;
     width: 28.125rem;
     height: 28.125rem;
-    padding-left: 84px;
+    padding-left: 5.25rem;
   }
   .r1 > svg {
-    right: -34px;
-    top: -8px;
-    width: 150px;
+    right: -2.125rem;
+    top: -.5rem;
+    width: 9.375rem;
   }
   .r2 > svg {
-    left: 90px;
-    top: -34px;
-    width: 220px;
+    left: 5.625rem;
+    top: -2.125rem;
+    width: 13.75rem;
   }
   .rd h3 .g {
     height: 2.5rem;
@@ -1662,20 +1671,14 @@ textarea.in {
 /* 横に並べるには少しせまい幅。ヘッダーと重ならないよう、最初の画面を下げる */
 @media (min-width: 47.5em) and (max-width: 68.6875em) {
   .hero {
-    height: calc(54 * var(--u) + 11rem);
-  }
-  .drums,
-  .hero .t,
-  .hero .txt,
-  .hero .act,
-  .hero .bird {
-    transform: translateY(30px);
+    --down: calc(30px + var(--drop));
+    height: calc(54 * var(--u) + 11rem + var(--drop));
   }
   .hero .txt {
     font-size: 1rem;
   }
   .r1 {
-    padding-left: 76px;
+    padding-left: 4.75rem;
   }
   .r2 {
     right: -36px;
@@ -1719,7 +1722,7 @@ textarea.in {
     border-radius: 1.25rem;
   }
   .panel {
-    grid-template-columns: 1fr 330px;
+    grid-template-columns: 1fr 20.625rem;
     align-items: start;
     column-gap: 56px;
     margin-top: 40px;
@@ -1819,30 +1822,30 @@ textarea.in {
   }
   .cols {
     display: grid;
-    grid-template-columns: 540px 1fr;
+    grid-template-columns: 33.75rem 1fr;
     gap: 72px;
     margin-top: 36px;
   }
   .rounds {
-    height: 700px;
+    height: 43.75rem;
     margin: 0 0 0 -72px;
   }
   .r1 {
     left: -20px;
-    padding-left: 104px;
+    padding-left: 6.5rem;
   }
   .r2 {
-    left: 112px;
+    left: 7rem;
     right: 0;
-    top: 270px;
-    width: 460px;
-    height: 460px;
+    top: 16.875rem;
+    width: 28.75rem;
+    height: 28.75rem;
   }
   .r2 > svg {
     left: auto;
-    right: -30px;
-    top: 12px;
-    width: 230px;
+    right: -1.875rem;
+    top: 0.75rem;
+    width: 14.375rem;
   }
   .money {
     margin-top: 14px;
@@ -1900,6 +1903,76 @@ textarea.in {
   }
 }
 
+/* ==== 横向きのスマホ。4つの丸と「たたいてみる」を横に並べて、一緒に見せる ==== */
+@media (min-width: 35em) and (max-height: 480px) and (orientation: landscape) {
+  .play {
+    --room: 0px;
+  }
+  .face > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 24px;
+  }
+  .face > div > *,
+  .choose,
+  .sets {
+    grid-column: 1/-1;
+  }
+  .face > div > .slots {
+    grid-row: 4;
+    grid-column: 1;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-content: start;
+    gap: 8px;
+  }
+  .slots li:nth-child(n) {
+    padding-top: 12px;
+  }
+  .slot .disc {
+    width: min(100%, 5.75rem);
+  }
+  .slot .no {
+    margin-top: 14px;
+    font-size: 0.875rem;
+  }
+  .slot.now .disc {
+    box-shadow: 0 0 0 var(--ring-in) var(--shiro), 0 0 0 var(--ring-out) var(--aka);
+  }
+  .panel {
+    display: contents;
+  }
+  .hit {
+    grid-row: 4;
+    grid-column: 2;
+    grid-template-columns: 9.5rem;
+    justify-items: center;
+    align-content: start;
+    gap: 12px;
+    margin-top: 24px;
+    text-align: center;
+  }
+  .side {
+    display: contents;
+  }
+  .big {
+    order: 1;
+    width: 7.5rem;
+    height: 7.5rem;
+  }
+  .big .g {
+    height: 1.4rem;
+  }
+  .msg {
+    order: 2;
+    min-height: 8.5em;
+    margin-top: 10px;
+    font-size: 0.9375rem;
+  }
+  .choose {
+    margin-top: 16px;
+  }
+}
+
 /* ==== 動きを減らす設定。赤い輪と、赤い丸に白い字の切りかえだけを残す ==== */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -1953,6 +2026,9 @@ textarea.in {
   }
   .play:not(.playing) .pick[aria-pressed=true] {
     outline: 3px solid Highlight;
+  }
+  .o span {
+    border: 3px solid CanvasText;
   }
   .done,
   .warn,
