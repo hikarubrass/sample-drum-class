@@ -46,6 +46,13 @@
     if (boxes[key].classList.contains('bad')) showError(key, Trial.findErrors(read())[key]);
   });
 
+  // Tab で長い欄に移ると、ブラウザは1行目だけを見せることがある。画面に入る高さなら、欄の下まで見せる
+  form.addEventListener('keyup', (event) => {
+    const box = event.target;
+    if (event.key !== 'Tab' || !box.matches('textarea')) return;
+    if (box.offsetHeight < window.innerHeight) box.scrollIntoView({ block: 'nearest' });
+  });
+
   document.getElementById('fill').addEventListener('click', () => {
     for (const key of FIELDS) {
       if (!form.elements[key].value.trim()) form.elements[key].value = Trial.SAMPLE[key];

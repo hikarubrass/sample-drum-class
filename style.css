@@ -1238,6 +1238,47 @@ textarea.in {
   }
 }
 
+/* ==== とくに低いスマホ（320×568 など）。4つの丸から「たたいてみる」までが入るよう、高さが足りない分だけ縮める。
+   --tight は足りない分（0〜96px）。高さ640px以上では0で、何も変わらない ==== */
+@media (max-width: 559px) and (max-width: 34.9375em) {
+  .play {
+    --tight: 0px;
+  }
+@supports (height: 1svh) {
+  .play {
+    --tight: clamp(0px, (640px - 100svh) * 1.4, 96px);
+  }
+}
+.slot .disc {
+  width: calc(5.25rem + var(--room) * 0.28 - var(--tight) * 0.17);
+}
+.slot .no {
+  margin-top: calc(14px - var(--tight) * 0.03);
+  padding-block: calc(4px - var(--tight) * 0.03);
+}
+.beats {
+  height: calc(2.375rem + var(--room) * 0.04 - var(--tight) * 0.05);
+}
+.panel {
+  gap: calc(6px + var(--room) * 0.12 - var(--tight) * 0.03);
+  margin-top: calc(4px + var(--room) * 0.12 - var(--tight) * 0.03);
+}
+.pick {
+  padding-bottom: calc(8px - var(--tight) * 0.06);
+}
+.pick .disc {
+  margin-bottom: calc(8px - var(--tight) * 0.05);
+}
+.zou {
+  margin-top: calc(4px - var(--tight) * 0.04);
+  line-height: calc(1.85em - var(--tight) * 0.05);
+}
+.big {
+  width: calc(7.5rem + var(--room) * 0.28 - var(--tight) * 0.15);
+  height: calc(7.5rem + var(--room) * 0.28 - var(--tight) * 0.15);
+}
+}
+
 /* ==== スマホの幅で、文字だけを大きくしたとき（文字200%など） ==== */
 @media (max-width: 19.5em) {
   .note {
