@@ -12,11 +12,22 @@ const PAGES = { 'index.html': read('index.html'), '404.html': read('404.html') }
 const index = PAGES['index.html'];
 const idsOf = (html) => [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
 
+test('共有用の URL と画像は、公開している場所を指す', () => {
+  const site = 'https://hikarubrass.github.io/sample-drum-class/';
+  const meta = (name) => index.match(new RegExp(`<meta (?:property|name)="${name}" content="([^"]*)">`))?.[1] ?? '';
+  assert.equal(meta('og:url'), site);
+  assert.ok(index.includes(`<link rel="canonical" href="${site}">`));
+  assert.ok(meta('og:image').startsWith(site));
+  assert.ok(fs.existsSync(path.join(root, meta('og:image').slice(site.length))));
+  assert.ok(meta('og:title') && meta('og:description'));
+  assert.equal(meta('twitter:card'), 'summary_large_image');
+});
+
 for (const [file, html] of Object.entries(PAGES)) {
   test(`${file}: リンク・絵・説明のつながり先がある`, () => {
     const ids = idsOf(html);
     assert.equal(new Set(ids).size, ids.length, '同じ id がある');
-    for (const [, value] of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
+    for (const [, value] of html.replace(/<link rel="canonical"[^>]*>/, '').matchAll(/\s(?:href|src)="([^"]+)"/g)) {
       if (value.startsWith('data:')) continue;
       assert.doesNotMatch(value, /^([a-z]+:|\/)/i, `相対ではない ${value}`);
       const [target, id] = value.split('#');
