@@ -1244,39 +1244,42 @@ textarea.in {
   .play {
     --tight: 0px;
   }
-@supports (height: 1svh) {
-  .play {
-    --tight: clamp(0px, (640px - 100svh) * 1.4, 96px);
+  @supports (height: 1svh) {
+    .play {
+      --tight: clamp(0px, (640px - 100svh) * 1.4, 96px);
+    }
   }
-}
-.slot .disc {
-  width: calc(5.25rem + var(--room) * 0.28 - var(--tight) * 0.17);
-}
-.slot .no {
-  margin-top: calc(14px - var(--tight) * 0.03);
-  padding-block: calc(4px - var(--tight) * 0.03);
-}
-.beats {
-  height: calc(2.375rem + var(--room) * 0.04 - var(--tight) * 0.05);
-}
-.panel {
-  gap: calc(6px + var(--room) * 0.12 - var(--tight) * 0.03);
-  margin-top: calc(4px + var(--room) * 0.12 - var(--tight) * 0.03);
-}
-.pick {
-  padding-bottom: calc(8px - var(--tight) * 0.06);
-}
-.pick .disc {
-  margin-bottom: calc(8px - var(--tight) * 0.05);
-}
-.zou {
-  margin-top: calc(4px - var(--tight) * 0.04);
-  line-height: calc(1.85em - var(--tight) * 0.05);
-}
-.big {
-  width: calc(7.5rem + var(--room) * 0.28 - var(--tight) * 0.15);
-  height: calc(7.5rem + var(--room) * 0.28 - var(--tight) * 0.15);
-}
+  .slot .disc {
+    width: calc(5.25rem + var(--room) * 0.28 - var(--tight) * 0.17);
+  }
+  .slot .no {
+    margin-top: calc(14px - var(--tight) * 0.03);
+    padding-block: calc(4px - var(--tight) * 0.03);
+  }
+  .beats {
+    height: calc(2.375rem + var(--room) * 0.04 - var(--tight) * 0.05);
+  }
+  .panel {
+    gap: calc(6px + var(--room) * 0.12 - var(--tight) * 0.03);
+    margin-top: calc(4px + var(--room) * 0.12 - var(--tight) * 0.03);
+  }
+  .pick {
+    padding-bottom: calc(8px - var(--tight) * 0.06);
+  }
+  .pick .disc {
+    margin-bottom: calc(8px - var(--tight) * 0.05);
+  }
+  .zou {
+    margin-top: calc(4px - var(--tight) * 0.04);
+    line-height: calc(1.85em - var(--tight) * 0.05);
+  }
+  .big {
+    width: calc(7.5rem + var(--room) * 0.28 - var(--tight) * 0.15);
+    height: calc(7.5rem + var(--room) * 0.28 - var(--tight) * 0.15);
+  }
+  .big .g {
+    height: calc(1.5625rem - var(--tight) * 0.035);
+  }
 }
 
 /* ==== スマホの幅で、文字だけを大きくしたとき（文字200%など） ==== */
